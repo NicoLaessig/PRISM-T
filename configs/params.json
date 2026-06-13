@@ -1,0 +1,161 @@
+{
+	"LFR": {
+		"default": {
+			"Ax": 0.01,
+			"Ay": 1,
+			"Az": 50,
+			"k": 5,
+			"transform": "False"
+		},
+		"tuning": {
+			"Ax": [0.01],
+			"Ay": [0.1, 0.5, 1, 5, 10],
+			"Az": [0.1, 0.5, 1, 5, 10],
+			"k": [5],
+			"transform": ["False", "True"]
+		}
+	},
+
+
+	"Reweighing": {
+		"default": {
+			"classifier": "LogisticRegression"
+
+		},
+		"tuning": {
+			"classifier": ["LogisticRegression", "RandomForest", "GradientBoosting", "XGBoost", "DecisionTree", "LGBM"]
+		}
+	},
+
+
+	"Fair-SMOTE": {
+		"default": {
+			"cr": 0.8,
+			"f": 0.8
+		},
+		"tuning": {
+			"cr": [0.2, 0.5, 0.8],
+			"f": [0.2, 0.5, 0.8]
+		}
+	},
+
+
+	"LTDD": {
+		"default": {
+			
+		},
+		"tuning": {
+			
+		}
+	},
+
+
+	"FairRR": {
+		"default": {
+			"level": 0.012
+		},
+		"tuning": {
+			"level": [0.006,0.012,0.03,0.045,0.06,0.09,0.12,0.15,0.18,0.21,0.24,0.27]
+		}
+	},
+
+	
+	"PRISM-T": {
+		"default": {
+			"threshold": 0.5,
+			"uc_strategy": "new_high_uc",
+			"gamma": 0.5,
+			"reg": 0.02,
+			"reference_strat": "adjusted:uncertainty",
+			"no_preproces": "False",
+			"alpha_pre": 0.5,
+			"source_ot": "adjusted",
+			"surrogate": "XGB"
+		},
+		"tuning": {
+			"threshold": [0.5],
+			"uc_strategy": ["new_high_uc"],
+			"gamma": [0, 0.01, 0.05, 0.1, 0.25, 0.35, 0.5, 0.65, 0.75, 0.9, 1],
+			"reg": [0.02],
+			"reference_strat": ["adjusted:uncertainty"],
+			"no_preprocess": ["False"],
+			"alpha_pre": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+			"source_ot": ["adjusted"],
+			"surrogate": ["XGB"]
+		}
+	},
+
+
+	"PseudoBarycenter": {
+		"default": {
+			"repair_strength": 0.8
+		},
+		"tuning": {
+			"repair_strength": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0]
+		}
+	},
+
+
+	"FairWassersteinBarycenter": {
+		"default": {
+			"repair_mode": "total_B",
+			"lam": 1
+		},
+		"tuning": {
+			"repair_mode": ["geometric", "random", "total_A", "total_B"],
+			"lam": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
+		}
+	},
+
+
+	"Massaging": {
+		"default": {
+			"remove": "False"
+		},
+		"tuning": {
+			"remove": ["False", "True"]
+		}
+	},
+
+
+	"FRoC": {
+		"default": {
+			"remove": "False",
+			"delta_F": 0.05,
+			"delta_R": 0.4,
+			"k": 0.003,
+			"epsilon_adv": 0.3
+		},
+		"tuning": {
+			"remove": ["False"],
+			"delta_F": [0.01, 0.05, 0.10, 0.20],
+			"delta_R": [0.30, 0.50, 0.70],
+			"k": [0.003, 0.01, 0.03],
+			"epsilon_adv": [0.1, 0.3]
+		}
+	},
+
+
+	"FairWASP": {
+		"default": {
+			"remove": "False",
+			"epsilon": 0.05,
+			"cost_type": "sqeuclidean"
+		},
+		"tuning": {
+			"remove": ["False"],
+			"epsilon": [0.001, 0.005, 0.01, 0.05, 0.10, 0.20],
+			"cost_type": ["sqeuclidean"]
+		}
+	},
+
+
+	"LogisticRegression": {
+		"default": {
+			"remove": "False"
+		},
+		"tuning": {
+			"remove": ["False", "True"]
+		}
+	}
+}
