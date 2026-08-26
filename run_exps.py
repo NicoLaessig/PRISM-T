@@ -20,12 +20,16 @@ DATA_DICT = {
     "ACS_ID_norm": {"sens_attrs": ["SEX"], "label": "PINCP", "favored": (1)},
     "ACS_OR_norm": {"sens_attrs": ["SEX"], "label": "PINCP", "favored": (1)},
     "drug_consumption": {"sens_attrs": ["gender"], "label": "cannabis", "favored": (1)},
+    "compas_mult": {"sens_attrs": ["Female", "Race"], "label": "Two_yr_Recidivism", "favored": (0)},
+    "adult_data_set": {"sens_attrs": ["race", "sex"], "label": "salary", "favored": (0)},
     }
 
 testsize = 0.3
 tuning = True
 lam = 0.5
 
+#Some models do not account for multiple protected attributes;
+#Some of them still are able to run but extract the first attribute and ignore the other.
 models = [
     "PRISM-T",
     "FairWassersteinBarycenter",
@@ -37,7 +41,11 @@ models = [
     "Fair-SMOTE",
     "FRoC",
     "Massaging",
-    "FairRR"
+    "FairRR",
+    "EqOddsPostprocessing",
+    "RejectOptionClassification",
+    "GridSearchReduction",
+    "ExponentiatedGradientReduction"
 ]
 
 models_eval = []
@@ -46,6 +54,7 @@ for model in models:
         models_eval.append(f"{model}_{i}")
 
 ds = "communities"
+#other option: equalized_odds
 metric = "demographic_parity"
 randomstate = random.randint(0,1000)
 

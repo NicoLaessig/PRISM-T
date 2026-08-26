@@ -150,6 +150,59 @@
 	},
 
 
+	"ExponentiatedGradientReduction": {
+		"default": {
+			"classifier": "LogisticRegression",
+			"eps": 0.01,
+			"learning_rate": 2,
+			"nu": "None",
+			"drop_prot_attr": "False"
+		},
+		"tuning": {
+			"classifier": ["LogisticRegression"],
+			"eps": [0.1, 0.01, 0.001],
+			"learning_rate": [1, 2, 5, 15],
+			"nu": ["None", 1e-3, 1e-5],
+			"drop_prot_attr": ["False"]
+		}
+	},
+
+
+	"GridSearchReduction": {
+		"default": {
+			"lam": 0.5,
+			"grid_size": 10,
+			"drop_prot_attr": "False"
+		},
+		"tuning": {
+			"lam": [0.2, 0.4, 0.5, 0.6, 0.8],
+			"grid_size": [10, 20],
+			"drop_prot_attr": ["False"]
+		}
+	},
+
+
+	"EqOddsPostprocessing": {
+		"default": {
+
+		},
+		"tuning": {
+
+		}
+	},
+
+
+	"RejectOptionClassification": {
+		"default": {
+			"eps": 0.05
+
+		},
+		"tuning": {
+			"eps": [0.1, 0.01, 0.05, 0.001]
+		}
+	},
+
+
 	"LogisticRegression": {
 		"default": {
 			"remove": "False"

@@ -183,6 +183,14 @@ for model in model_list:
                     clf = algorithm.FairWassersteinBarycenter(df_dict, log_regr, repair_mode=li[0], lam=li[1]) 
                 elif model == "PseudoBarycenter":
                     clf = algorithm.PseudoBarycenter(df_dict, log_regr, repair_strength=li[0])
+                elif model == "ExponentiatedGradientReduction":
+                    clf = algorithm.AIF_ExponentiatedGradientReduction(df_dict, classifier=li[0], metric=metric, eps=li[1], learning_rate=li[2], nu=li[3], remove=li[4]=="True", reg=False)
+                elif model == "GridSearchReduction":
+                    clf = algorithm.AIF_GridSearchReduction(df_dict, log_regr, metric, lam=li[0], grid_size=li[1], remove=li[2]=="True", reg=False)
+                elif model == "EqOddsPostprocessing":
+                    clf = algorithm.AIF_EqOddsPostprocessing(df_dict, log_regr, remove=rem_prot, training=True)
+                elif model == "RejectOptionClassification":
+                    clf = algorithm.AIF_RejectOptionClassification(df_dict, log_regr, metric, eps=li[0], remove=rem_prot, training=True)
                 elif model == "PRISM-T":
                     clf = algorithm.PRISM(df_dict, metric="demographic_parity", threshold=li[0], uc_strategy=li[1], gamma=li[2], reg=li[3], reference_strat=li[4], no_preprocess=li[5]=="True", alpha_pre=li[6], source_ot=li[7], surrogate=li[8])
                 elif model == "LogisticRegression":

@@ -10,6 +10,10 @@ __all__ = [
     "FairWASP",
     "PseudoBarycenter",
     "FairWassersteinBarycenter",
+    "ExponentiatedGradientReduction",
+    "GridSearchReduction",
+    "RejectOptionClassification",
+    "EqOddsPostprocessing",
     "PRISM"
     ]
 
@@ -20,6 +24,10 @@ from .LTDD import LTDD
 from .XuStrohmer import PseudoBarycenter
 from .FairRR import FairRR
 from .Gordaliza import FairWassersteinBarycenter
+from .RejectOptionClassification import AIF_RejectOptionClassification
+from .EqOddsPostprocessing import AIF_EqOddsPostprocessing
+from .ExponentiatedGradientReduction import AIF_ExponentiatedGradientReduction
+from .GridSearchReduction import AIF_GridSearchReduction
 from .Relabeling import *
 from .Baseline import *
 from .PRISM import PRISM
